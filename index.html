@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Rummy Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>Online Rummy</h1>
+            <div id="game-info">
+                <span id="player-name">Player 1</span>
+                <span id="game-status">Waiting for players...</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Game lobby -->
+            <div id="lobby" class="screen active">
+                <div class="lobby-content">
+                    <h2>Join Game</h2>
+                    <input type="text" id="player-name-input" placeholder="Enter your name" maxlength="20">
+                    <input type="text" id="room-code-input" placeholder="Room code (optional)" maxlength="6">
+                    <button id="create-game-btn">Create Game</button>
+                    <button id="join-game-btn">Join Game</button>
+                    <div id="connection-status"></div>
+                </div>
+            </div>
+
+            <!-- Game screen -->
+            <div id="game-screen" class="screen">
+                <div id="opponents-area">
+                    <div id="opponent-1" class="opponent-hand">
+                        <div class="player-info">
+                            <span class="player-name">Opponent 1</span>
+                            <span class="card-count">10 cards</span>
+                        </div>
+                        <div class="hidden-cards"></div>
+                    </div>
+                </div>
+
+                <div id="table-area">
+                    <div id="deck-area">
+                        <div id="stock-pile" class="card-pile">
+                            <div class="card back"></div>
+                        </div>
+                        <div id="discard-pile" class="card-pile">
+                            <!-- Top discarded card will appear here -->
+                        </div>
+                    </div>
+
+                    <div id="melds-area">
+                        <h3>Melds on Table</h3>
+                        <div id="table-melds"></div>
+                    </div>
+                </div>
+
+                <div id="player-area">
+                    <div id="player-melds">
+                        <h4>Your Melds</h4>
+                        <div id="player-meld-area"></div>
+                    </div>
+                    
+                    <div id="player-hand">
+                        <h4>Your Hand</h4>
+                        <div id="hand-cards"></div>
+                    </div>
+
+                    <div id="game-controls">
+                        <button id="sort-hand-btn">Sort Hand</button>
+                        <button id="meld-btn" disabled>Meld Cards</button>
+                        <button id="layoff-btn" disabled>Lay Off</button>
+                        <button id="discard-btn" disabled>Discard</button>
+                        <button id="knock-btn" disabled>Knock</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Selected cards overlay for melding -->
+        <div id="meld-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <h3>Create Meld</h3>
+                <div id="selected-cards-preview"></div>
+                <button id="confirm-meld-btn">Confirm Meld</button>
+                <button id="cancel-meld-btn">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Game result overlay -->
+        <div id="result-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <h2 id="result-title"></h2>
+                <div id="score-summary"></div>
+                <button id="new-game-btn">New Game</button>
+                <button id="leave-game-btn">Leave Game</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/cards.js"></script>
+    <script src="js/game-logic.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/multiplayer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

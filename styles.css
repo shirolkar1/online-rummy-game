@@ -1,0 +1,472 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #2c5530, #1a3d1f);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: #ffd700;
+}
+
+#game-info {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.9rem;
+}
+
+/* Screen management */
+.screen {
+    display: none;
+    flex: 1;
+    padding: 2rem;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Lobby styles */
+#lobby {
+    justify-content: center;
+    align-items: center;
+}
+
+.lobby-content {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 3rem;
+    border-radius: 15px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.lobby-content h2 {
+    margin-bottom: 2rem;
+    color: #ffd700;
+}
+
+.lobby-content input {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 1rem auto;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    font-size: 1rem;
+}
+
+.lobby-content button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    margin: 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+.lobby-content button:hover {
+    background: #45a049;
+}
+
+#connection-status {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #ffd700;
+}
+
+/* Game screen layout */
+#game-screen {
+    gap: 1rem;
+}
+
+#opponents-area {
+    min-height: 100px;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.opponent-hand {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 200px;
+}
+
+.player-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.hidden-cards {
+    display: flex;
+    gap: -15px;
+}
+
+/* Table area */
+#table-area {
+    flex: 1;
+    display: flex;
+    gap: 2rem;
+    min-height: 200px;
+}
+
+#deck-area {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.card-pile {
+    width: 80px;
+    height: 112px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.card-pile:hover {
+    transform: translateY(-5px);
+}
+
+#melds-area {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    border-radius: 10px;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+}
+
+#melds-area h3 {
+    margin-bottom: 1rem;
+    color: #ffd700;
+}
+
+/* Player area */
+#player-area {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+#player-melds {
+    margin-bottom: 1rem;
+}
+
+#player-melds h4, #player-hand h4 {
+    margin-bottom: 0.5rem;
+    color: #ffd700;
+}
+
+#hand-cards {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    min-height: 112px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+/* Card styles */
+.card {
+    width: 60px;
+    height: 84px;
+    border-radius: 8px;
+    border: 2px solid #333;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-size: 0.7rem;
+    font-weight: bold;
+    position: relative;
+    user-select: none;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card.selected {
+    transform: translateY(-15px);
+    box-shadow: 0 0 15px #ffd700;
+    border-color: #ffd700;
+}
+
+.card.back {
+    background: linear-gradient(45deg, #1a472a, #2d5a35);
+    border-color: #ffd700;
+}
+
+.card.back::before {
+    content: '♠♥♣♦';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    font-size: 1.2rem;
+    color: #ffd700;
+}
+
+/* Suit colors */
+.card.hearts, .card.diamonds {
+    color: #d63031;
+}
+
+.card.spades, .card.clubs {
+    color: #2d3436;
+}
+
+/* Card content */
+.card-top, .card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-bottom {
+    transform: rotate(180deg);
+}
+
+.card-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    font-size: 1rem;
+}
+
+/* Game controls */
+#game-controls {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#game-controls button {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s, transform 0.2s;
+}
+
+#game-controls button:hover:not(:disabled) {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+#game-controls button:disabled {
+    background: #7f8c8d;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#knock-btn {
+    background: #e74c3c;
+}
+
+#knock-btn:hover:not(:disabled) {
+    background: #c0392b;
+}
+
+/* Overlays */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    background: rgba(44, 85, 48, 0.95);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 90%;
+    max-height: 90%;
+    overflow-y: auto;
+    border: 2px solid #ffd700;
+}
+
+.overlay-content h2, .overlay-content h3 {
+    color: #ffd700;
+    margin-bottom: 1rem;
+}
+
+.overlay-content button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    margin: 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.overlay-content button:hover {
+    background: #45a049;
+}
+
+/* Meld areas */
+.meld {
+    display: flex;
+    gap: 5px;
+    margin: 0.5rem 0;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    flex-wrap: wrap;
+}
+
+.meld .card {
+    width: 50px;
+    height: 70px;
+    font-size: 0.6rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    header {
+        padding: 0.5rem;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    .screen {
+        padding: 1rem;
+    }
+
+    #table-area {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    #deck-area {
+        justify-content: center;
+    }
+
+    .card {
+        width: 50px;
+        height: 70px;
+        font-size: 0.6rem;
+    }
+
+    .card-pile {
+        width: 60px;
+        height: 84px;
+    }
+
+    #hand-cards {
+        gap: 5px;
+    }
+
+    #game-controls {
+        gap: 0.5rem;
+    }
+
+    #game-controls button {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .lobby-content {
+        padding: 2rem 1rem;
+    }
+
+    #opponents-area {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .opponent-hand {
+        min-width: auto;
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        width: 40px;
+        height: 56px;
+        font-size: 0.5rem;
+    }
+
+    .card-pile {
+        width: 50px;
+        height: 70px;
+    }
+
+    #player-area {
+        padding: 1rem;
+    }
+
+    .overlay-content {
+        padding: 1rem;
+        margin: 1rem;
+    }
+}
